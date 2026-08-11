@@ -1,0 +1,26 @@
+# Simulator output
+PRESIM/build/
+csrc/
+simv*
+*.daidir/
+*.log
+*.vcd
+*.fsdb
+*.vpd
+ucli.key
+
+# Synthesis output
+SYN/report/
+SYN/result/
+SYN/dc_console.log
+*.ddc
+*.sdf
+*.svf
+*.pvl
+*.syn
+*.mr
+
+# Editor/OS files
+.DS_Store
+Thumbs.db
+*~
