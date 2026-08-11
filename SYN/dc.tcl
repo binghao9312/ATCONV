@@ -527,11 +527,49 @@ redirect -tee [file join $REPORT_DIR "02_check_timing.rpt"] {
 redirect -tee [file join $REPORT_DIR "03_clocks.rpt"] {
 	report_clock
 }
+redirect -tee [file join $REPORT_DIR "03a_units.rpt"] {
+	report_units
+}
+redirect -tee [file join $REPORT_DIR "03b_io_timing_assumptions.rpt"] {
+	echo "CLOCK_PERIOD_NS=$CLK_PERIOD"
+	echo "CLOCK_UNCERTAINTY_NS=$CLK_UNCERTAINTY"
+	echo "SERIAL_INPUT_REFERENCE_EDGE=falling"
+	echo "SERIAL_OUTPUT_CAPTURE_EDGE=falling"
+	echo "SERIAL_OUTPUT_AVAILABLE_HALF_CYCLE_NS=[expr {$CLK_PERIOD / 2.0}]"
+	echo "OUTPUT_DELAY_MAX_NS=$IO_OUTPUT_DELAY_MAX"
+	echo "OUTPUT_DELAY_MIN_NS=$IO_OUTPUT_DELAY_MIN"
+	if {$SYNTH_WITH_PADS} {
+		echo "OUTPUT_LOAD_VALUE=$PACKAGE_OUTPUT_LOAD"
+		echo "OUTPUT_LOAD_SCOPE=package_output_with_T18_pad"
+		echo "TIMING_LEVEL=post_synthesis_pre_route_ideal_clock"
+	} else {
+		echo "OUTPUT_LOAD_VALUE=$CORE_OUTPUT_LOAD"
+		echo "OUTPUT_LOAD_SCOPE=core_only_placeholder"
+		echo "TIMING_LEVEL=diagnostic_not_package_signoff"
+	}
+	echo "OUTPUT_LOAD_UNIT=see_03a_units.rpt"
+}
 redirect -tee [file join $REPORT_DIR "04_timing_max.rpt"] {
 	report_timing -delay_type max -significant_digits 6 -max_paths 10 -nosplit
 }
+redirect -tee [file join $REPORT_DIR "04a_timing_serial_output_max.rpt"] {
+	report_timing -delay_type max -to $SERIAL_OUTPUT_PORTS \
+		-significant_digits 6 -max_paths 20 -nosplit
+}
+redirect -tee [file join $REPORT_DIR "04b_timing_irq_output_max.rpt"] {
+	report_timing -delay_type max -to $IRQ_OUTPUT_PORT \
+		-significant_digits 6 -max_paths 10 -nosplit
+}
 redirect -tee [file join $REPORT_DIR "05_timing_min.rpt"] {
 	report_timing -delay_type min -significant_digits 6 -max_paths 10 -nosplit
+}
+redirect -tee [file join $REPORT_DIR "05a_timing_serial_output_min.rpt"] {
+	report_timing -delay_type min -to $SERIAL_OUTPUT_PORTS \
+		-significant_digits 6 -max_paths 20 -nosplit
+}
+redirect -tee [file join $REPORT_DIR "05b_timing_irq_output_min.rpt"] {
+	report_timing -delay_type min -to $IRQ_OUTPUT_PORT \
+		-significant_digits 6 -max_paths 10 -nosplit
 }
 redirect -tee [file join $REPORT_DIR "06_area_hier.rpt"] {
 	report_area -hierarchy -nosplit

@@ -80,6 +80,20 @@ configuration, library resolution, every RTL input, pre/post design checks,
 clock and port constraints, ten worst max/min paths, hierarchical area, power,
 all constraint violators, QoR, mapped cell counts, area, worst slack, retiming
 scope, candidate/protected register counts, and the selected retiming mode.
+The final report set also includes:
+
+- `03a_units.rpt`: time and capacitance units from the loaded libraries.
+- `03b_io_timing_assumptions.rpt`: clock, half-cycle edge, output delay, load,
+  pad/core scope, and analysis level.
+- `04a_timing_serial_output_max.rpt` and
+  `05a_timing_serial_output_min.rpt`: the twenty worst serial-output paths.
+- `04b_timing_irq_output_max.rpt` and
+  `05b_timing_irq_output_min.rpt`: dedicated IRQ output paths.
+
+Do not approve 40 pF package timing from `04_timing_max.rpt` alone. Confirm
+that `03a_units.rpt` says the capacitance unit is pF, that
+`03b_io_timing_assumptions.rpt` says `package_output_with_T18_pad`, and that
+both dedicated serial-output reports have non-negative slack.
 The retiming setup is saved in `SYN/report/00_retiming_setup.rpt`.
 The script also records `SYN/result/CHIP.svf` (or
 `serial_atconv_top.svf` for core-only mode) before analyze/elaborate and closes

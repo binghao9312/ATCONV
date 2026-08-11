@@ -1,0 +1,16 @@
+************************************
+Report : units
+Design : serial_atconv_top
+Version: Q-2019.12
+Date   : Tue Aug 11 20:27:44 2026
+
+************************************
+Units
+------------------------------------
+Time_unit            : 1.0e-09 Second(ns)
+Capacitive_load_unit : 1.000000e-16 Farad
+Resistance_unit      : 1.000000e+07 Ohm
+Voltage_unit         : 1 Volt
+Power_unit           : N/A
+Current_unit         : 1.0e-06 Amp(uA)
+1

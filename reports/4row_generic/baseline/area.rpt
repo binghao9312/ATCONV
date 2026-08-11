@@ -1,0 +1,47 @@
+
+****************************************
+Report : area
+Design : serial_atconv_top
+Version: Q-2019.12
+Date   : Mon Aug 10 22:22:57 2026
+****************************************
+
+Library(s) Used:
+
+    lsi_10k (File: <SYNOPSYS_INSTALL>/libraries/syn/lsi_10k.db)
+
+Number of ports:                          219
+Number of nets:                         19803
+Number of cells:                        15228
+Number of combinational cells:          10362
+Number of sequential cells:              4861
+Number of macros/black boxes:               0
+Number of buf/inv:                        999
+Number of references:                      14
+
+Combinational area:              23685.000000
+Buf/Inv area:                     1498.000000
+Noncombinational area:           34141.000000
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 57826.000000
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------
+serial_atconv_top                 57826.0000    100.0     35.0000    105.0000  0.0000  serial_atconv_top
+u_core                            53067.0000     91.8  21816.0000  31251.0000  0.0000  atconv_stream_core
+u_decoder                           493.0000      0.9    208.0000    285.0000  0.0000  serial_command_decoder
+u_encoder                           409.0000      0.7    129.0000    280.0000  0.0000  serial_result_encoder
+u_tx_fifo                          3717.0000      6.4   1497.0000   2220.0000  0.0000  sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------
+Total                                                  23685.0000  34141.0000  0.0000
+
+1

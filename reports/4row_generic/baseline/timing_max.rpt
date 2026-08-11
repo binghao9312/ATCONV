@@ -1,0 +1,917 @@
+
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : serial_atconv_top
+Version: Q-2019.12
+Date   : Mon Aug 10 22:22:56 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: nom_pvt   Library: lsi_10k
+Wire Load Model Mode: top
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/mid_d1_reg[0]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2750/Z (AO2)                     0.55       9.20 f
+  u_core/U2752/Z (ND4)                     0.79      10.00 r
+  u_core/U2758/Z (NR4)                     0.31      10.30 f
+  u_core/U2787/Z (AN3)                     1.14      11.45 f
+  u_core/U2788/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5984/Z (AO4)                     1.18      14.00 r
+  u_core/mid_d1_reg[0]/D (FD1)             0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/mid_d1_reg[0]/CP (FD1)            0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/mid_d1_reg[4]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2866/Z (AO2)                     0.55       9.20 f
+  u_core/U2867/Z (ND4)                     0.79      10.00 r
+  u_core/U2873/Z (NR4)                     0.31      10.30 f
+  u_core/U2900/Z (AN3)                     1.14      11.45 f
+  u_core/U2901/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5661/Z (AO4)                     1.18      14.00 r
+  u_core/mid_d1_reg[4]/D (FD1)             0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/mid_d1_reg[4]/CP (FD1)            0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/mid_d1_reg[8]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2627/Z (AO2)                     0.55       9.20 f
+  u_core/U2629/Z (ND4)                     0.79      10.00 r
+  u_core/U2635/Z (NR4)                     0.31      10.30 f
+  u_core/U2664/Z (AN3)                     1.14      11.45 f
+  u_core/U2665/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5987/Z (AO4)                     1.18      14.00 r
+  u_core/mid_d1_reg[8]/D (FD1)             0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/mid_d1_reg[8]/CP (FD1)            0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/mid_d1_reg[9]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2004/Z (AO2)                     0.55       9.20 f
+  u_core/U2008/Z (ND4)                     0.79      10.00 r
+  u_core/U2016/Z (NR4)                     0.31      10.30 f
+  u_core/U181/Z (AN3)                      1.14      11.45 f
+  u_core/U2048/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5663/Z (AO4)                     1.18      14.00 r
+  u_core/mid_d1_reg[9]/D (FD1)             0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/mid_d1_reg[9]/CP (FD1)            0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/mid_d1_reg[12]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U217/Z (IVDA)                     2.36       8.65 r
+  u_core/U3145/Z (AO2)                     0.55       9.20 f
+  u_core/U3147/Z (ND4)                     0.79      10.00 r
+  u_core/U3151/Z (NR2)                     0.31      10.30 f
+  u_core/U241/Z (AN3)                      1.14      11.45 f
+  u_core/U3169/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5664/Z (AO4)                     1.18      14.00 r
+  u_core/mid_d1_reg[12]/D (FD1)            0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/mid_d1_reg[12]/CP (FD1)           0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/window_mr_reg[12]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U217/Z (IVDA)                     2.36       8.65 r
+  u_core/U3145/Z (AO2)                     0.55       9.20 f
+  u_core/U3147/Z (ND4)                     0.79      10.00 r
+  u_core/U3151/Z (NR2)                     0.31      10.30 f
+  u_core/U241/Z (AN3)                      1.14      11.45 f
+  u_core/U3169/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5662/Z (AO4)                     1.18      14.00 r
+  u_core/window_mr_reg[12]/D (FD1)         0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/window_mr_reg[12]/CP (FD1)        0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/window_mr_reg[9]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2004/Z (AO2)                     0.55       9.20 f
+  u_core/U2008/Z (ND4)                     0.79      10.00 r
+  u_core/U2016/Z (NR4)                     0.31      10.30 f
+  u_core/U181/Z (AN3)                      1.14      11.45 f
+  u_core/U2048/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5669/Z (AO4)                     1.18      14.00 r
+  u_core/window_mr_reg[9]/D (FD1)          0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/window_mr_reg[9]/CP (FD1)         0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/window_mr_reg[8]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2627/Z (AO2)                     0.55       9.20 f
+  u_core/U2629/Z (ND4)                     0.79      10.00 r
+  u_core/U2635/Z (NR4)                     0.31      10.30 f
+  u_core/U2664/Z (AN3)                     1.14      11.45 f
+  u_core/U2665/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5985/Z (AO4)                     1.18      14.00 r
+  u_core/window_mr_reg[8]/D (FD1)          0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/window_mr_reg[8]/CP (FD1)         0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/window_mr_reg[4]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2866/Z (AO2)                     0.55       9.20 f
+  u_core/U2867/Z (ND4)                     0.79      10.00 r
+  u_core/U2873/Z (NR4)                     0.31      10.30 f
+  u_core/U2900/Z (AN3)                     1.14      11.45 f
+  u_core/U2901/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5668/Z (AO4)                     1.18      14.00 r
+  u_core/window_mr_reg[4]/D (FD1)          0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/window_mr_reg[4]/CP (FD1)         0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_core/proc_col_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/window_mr_reg[0]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  u_core/proc_col_reg[0]/CP (FD1P)         0.00 #     0.00 r
+  u_core/proc_col_reg[0]/Q (FD1P)          1.75       1.75 f
+  u_core/U475/Z (OR2P)                     1.27       3.02 f
+  u_core/U477/Z (NR2P)                     1.59       4.61 r
+  u_core/U520/Z (AN2P)                     1.69       6.30 r
+  u_core/U216/Z (IVDA)                     2.36       8.65 r
+  u_core/U2750/Z (AO2)                     0.55       9.20 f
+  u_core/U2752/Z (ND4)                     0.79      10.00 r
+  u_core/U2758/Z (NR4)                     0.31      10.30 f
+  u_core/U2787/Z (AN3)                     1.14      11.45 f
+  u_core/U2788/Z2 (B2I)                    1.36      12.81 f
+  u_core/U5986/Z (AO4)                     1.18      14.00 r
+  u_core/window_mr_reg[0]/D (FD1)          0.00      14.00 r
+  data arrival time                                  14.00
+
+  clock CLK (rise edge)                   15.00      15.00
+  clock network delay (ideal)              0.00      15.00
+  clock uncertainty                       -0.20      14.80
+  u_core/window_mr_reg[0]/CP (FD1)         0.00      14.80 r
+  library setup time                      -0.80      14.00
+  data required time                                 14.00
+  -----------------------------------------------------------
+  data required time                                 14.00
+  data arrival time                                 -14.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[2][11]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9000/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9020/Z (ND2)                                    0.22      11.61 f
+  u_core/U82/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9058/Z (IVP)                                    0.56      13.17 f
+  u_core/U9282/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[2][11]/D (FD1)                      0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[2][11]/CP (FD1)                     0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[2][7]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9000/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9020/Z (ND2)                                    0.22      11.61 f
+  u_core/U82/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9058/Z (IVP)                                    0.56      13.17 f
+  u_core/U9106/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[2][7]/D (FD1)                       0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[2][7]/CP (FD1)                      0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[18][6]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9005/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9006/Z (ND2)                                    0.22      11.61 f
+  u_core/U98/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9040/Z (IVP)                                    0.56      13.17 f
+  u_core/U9041/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[18][6]/D (FD1)                      0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[18][6]/CP (FD1)                     0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[2][6]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9000/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9020/Z (ND2)                                    0.22      11.61 f
+  u_core/U82/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9058/Z (IVP)                                    0.56      13.17 f
+  u_core/U9059/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[2][6]/D (FD1)                       0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[2][6]/CP (FD1)                      0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[18][5]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9005/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9006/Z (ND2)                                    0.22      11.61 f
+  u_core/U98/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9040/Z (IVP)                                    0.56      13.17 f
+  u_core/U9138/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[18][5]/D (FD1)                      0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[18][5]/CP (FD1)                     0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[2][5]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9000/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9020/Z (ND2)                                    0.22      11.61 f
+  u_core/U82/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9058/Z (IVP)                                    0.56      13.17 f
+  u_core/U9150/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[2][5]/D (FD1)                       0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[2][5]/CP (FD1)                      0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[18][3]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9005/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9006/Z (ND2)                                    0.22      11.61 f
+  u_core/U98/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9040/Z (IVP)                                    0.56      13.17 f
+  u_core/U9226/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[18][3]/D (FD1)                      0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[18][3]/CP (FD1)                     0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[2][3]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9000/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9020/Z (ND2)                                    0.22      11.61 f
+  u_core/U82/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9058/Z (IVP)                                    0.56      13.17 f
+  u_core/U9238/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[2][3]/D (FD1)                       0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[2][3]/CP (FD1)                      0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[18][1]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9005/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9006/Z (ND2)                                    0.22      11.61 f
+  u_core/U98/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9040/Z (IVP)                                    0.56      13.17 f
+  u_core/U9182/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[18][1]/D (FD1)                      0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[18][1]/CP (FD1)                     0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: u_tx_fifo/rd_ptr_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/pool_row_reg[2][1]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx_fifo/rd_ptr_reg[2]/CP (FD2)                        0.00 #     0.00 r
+  u_tx_fifo/rd_ptr_reg[2]/Q (FD2)                         1.48       1.48 r
+  u_tx_fifo/U7/Z (EN)                                     1.08       2.56 r
+  u_tx_fifo/U31/Z (ND4P)                                  0.71       3.28 f
+  u_tx_fifo/U32/Z (NR2P)                                  1.20       4.48 r
+  u_tx_fifo/empty (sync_serial_fifo_DATA_WIDTH23_ADDR_WIDTH4)     0.00     4.48 r
+  u_encoder/tx_empty (serial_result_encoder)              0.00       4.48 r
+  u_encoder/U36/Z (NR2P)                                  0.26       4.74 f
+  u_encoder/tx_rd_en (serial_result_encoder)              0.00       4.74 f
+  U30/Z (OR2P)                                            1.08       5.82 f
+  u_core/out_ready (atconv_stream_core)                   0.00       5.82 f
+  u_core/U616/Z (IVAP)                                    0.33       6.14 r
+  u_core/U617/Z (ND2P)                                    0.43       6.57 f
+  u_core/U747/Z (ND2P)                                    0.84       7.42 r
+  u_core/U393/Z (IVA)                                     0.37       7.78 f
+  u_core/U818/Z (ND2)                                     0.84       8.63 r
+  u_core/U819/Z (AN2P)                                    0.76       9.38 r
+  u_core/U821/Z (ND2)                                     0.47       9.86 f
+  u_core/U822/Z (B4I)                                     0.85      10.71 r
+  u_core/U9000/Z (IVDAP)                                  0.69      11.39 r
+  u_core/U9020/Z (ND2)                                    0.22      11.61 f
+  u_core/U82/Z1 (B2I)                                     1.00      12.61 r
+  u_core/U9058/Z (IVP)                                    0.56      13.17 f
+  u_core/U9194/Z (MUX21L)                                 0.83      13.99 r
+  u_core/pool_row_reg[2][1]/D (FD1)                       0.00      13.99 r
+  data arrival time                                                 13.99
+
+  clock CLK (rise edge)                                  15.00      15.00
+  clock network delay (ideal)                             0.00      15.00
+  clock uncertainty                                      -0.20      14.80
+  u_core/pool_row_reg[2][1]/CP (FD1)                      0.00      14.80 r
+  library setup time                                     -0.80      14.00
+  data required time                                                14.00
+  --------------------------------------------------------------------------
+  data required time                                                14.00
+  data arrival time                                                -13.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+1

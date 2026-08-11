@@ -1,0 +1,278 @@
+
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : serial_atconv_top
+Version: Q-2019.12
+Date   : Tue Aug 11 20:27:44 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: nom_pvt   Library: lsi_10k
+Wire Load Model Mode: top
+
+  Startpoint: u_encoder/data_out_valid_reg
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out_valid
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_valid_reg/CP (FD2)               0.000000 # 0.000000 r
+  u_encoder/data_out_valid_reg/Q (FD2)                58321.335938 58321.335938 r
+  u_encoder/data_out_valid (serial_result_encoder)    0.000000   58321.335938 r
+  data_out_valid (out)                                0.000000   58321.335938 r
+  data arrival time                                              58321.335938
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.335938
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58316.035156
+
+
+  Startpoint: u_encoder/data_out_reg[7]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[7]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[7]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[7]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[7] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[7] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+  Startpoint: u_encoder/data_out_reg[6]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[6]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[6]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[6]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[6] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[6] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+  Startpoint: u_encoder/data_out_reg[5]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[5]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[5]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[5]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[5] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[5] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+  Startpoint: u_encoder/data_out_reg[4]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[4]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[4]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[4]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[4] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[4] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+  Startpoint: u_encoder/data_out_reg[3]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[3]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[3]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[3]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[3] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[3] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+  Startpoint: u_encoder/data_out_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[2]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[2]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[2]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[2] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[2] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+  Startpoint: u_encoder/data_out_reg[1]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[1]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[1]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[1]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[1] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[1] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+  Startpoint: u_encoder/data_out_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: data_out[0]
+            (output port clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                               0.000000   0.000000
+  clock network delay (ideal)                         0.000000   0.000000
+  u_encoder/data_out_reg[0]/CP (FD2)                  0.000000 # 0.000000 r
+  u_encoder/data_out_reg[0]/Q (FD2)                   58321.187500 58321.187500 r
+  u_encoder/data_out[0] (serial_result_encoder)       0.000000   58321.187500 r
+  data_out[0] (out)                                   0.000000   58321.187500 r
+  data arrival time                                              58321.187500
+
+  clock CLK (fall edge)                               7.500000   7.500000
+  clock network delay (ideal)                         0.000000   7.500000
+  clock uncertainty                                   -0.200000  7.300000
+  output external delay                               -2.000000  5.300000
+  data required time                                             5.300000
+  --------------------------------------------------------------------------
+  data required time                                             5.300000
+  data arrival time                                              -58321.187500
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -58315.886719
+
+
+1

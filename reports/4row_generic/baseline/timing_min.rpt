@@ -1,0 +1,625 @@
+
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 20
+Design : serial_atconv_top
+Version: Q-2019.12
+Date   : Mon Aug 10 22:22:56 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: nom_pvt   Library: lsi_10k
+Wire Load Model Mode: top
+
+  Startpoint: reset_sync_reg[0]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: reset_sync_reg[1]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  reset_sync_reg[0]/CP (FD1)               0.00 #     0.00 r
+  reset_sync_reg[0]/Q (FD1)                1.24       1.24 r
+  U43/Z (AN2P)                             0.61       1.85 r
+  reset_sync_reg[1]/D (FD1)                0.00       1.85 r
+  data arrival time                                   1.85
+
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.20       0.20
+  reset_sync_reg[1]/CP (FD1)               0.00       0.20 r
+  library hold time                        0.40       0.60
+  data required time                                  0.60
+  -----------------------------------------------------------
+  data required time                                  0.60
+  data arrival time                                  -1.85
+  -----------------------------------------------------------
+  slack (MET)                                         1.25
+
+
+  Startpoint: reset_n (input port clocked by CLK)
+  Endpoint: reset_sync_reg[0]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  reset_n (in)                             0.00       2.00 r
+  reset_sync_reg[0]/D (FD1)                0.00       2.00 r
+  data arrival time                                   2.00
+
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.20       0.20
+  reset_sync_reg[0]/CP (FD1)               0.00       0.20 r
+  library hold time                        0.40       0.60
+  data required time                                  0.60
+  -----------------------------------------------------------
+  data required time                                  0.60
+  data arrival time                                  -2.00
+  -----------------------------------------------------------
+  slack (MET)                                         1.40
+
+
+  Startpoint: data_in_valid
+              (input port clocked by CLK)
+  Endpoint: data_in_valid_q_reg
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     2.00       2.00 r
+  data_in_valid (in)                       0.00       2.00 r
+  data_in_valid_q_reg/D (FDS2)             0.00       2.00 r
+  data arrival time                                   2.00
+
+  clock CLK (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  clock uncertainty                        0.20       0.20
+  data_in_valid_q_reg/CP (FDS2)            0.00       0.20 r
+  library hold time                        0.40       0.60
+  data required time                                  0.60
+  -----------------------------------------------------------
+  data required time                                  0.60
+  data arrival time                                  -2.00
+  -----------------------------------------------------------
+  slack (MET)                                         1.40
+
+
+  Startpoint: u_decoder/pixel_count_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_decoder/pixel_count_reg[2]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_decoder/pixel_count_reg[2]/CP (FD2)                   0.00 #     0.00 r
+  u_decoder/pixel_count_reg[2]/QN (FD2)                   1.62       1.62 r
+  u_decoder/U115/Z (AO4)                                  0.45       2.07 f
+  u_decoder/pixel_count_reg[2]/D (FD2)                    0.00       2.07 f
+  data arrival time                                                  2.07
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_decoder/pixel_count_reg[2]/CP (FD2)                   0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.47
+
+
+  Startpoint: u_decoder/pixel_count_reg[10]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_decoder/pixel_count_reg[10]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_decoder/pixel_count_reg[10]/CP (FD2)                  0.00 #     0.00 r
+  u_decoder/pixel_count_reg[10]/QN (FD2)                  1.62       1.62 r
+  u_decoder/U110/Z (AO4)                                  0.45       2.07 f
+  u_decoder/pixel_count_reg[10]/D (FD2)                   0.00       2.07 f
+  data arrival time                                                  2.07
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_decoder/pixel_count_reg[10]/CP (FD2)                  0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.47
+
+
+  Startpoint: u_encoder/packet_reg_reg[22]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_encoder/packet_reg_reg[22]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_encoder/packet_reg_reg[22]/CP (FD2)                   0.00 #     0.00 r
+  u_encoder/packet_reg_reg[22]/QN (FD2)                   1.62       1.62 r
+  u_encoder/U57/Z (AO4)                                   0.45       2.07 f
+  u_encoder/packet_reg_reg[22]/D (FD2)                    0.00       2.07 f
+  data arrival time                                                  2.07
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_encoder/packet_reg_reg[22]/CP (FD2)                   0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.47
+
+
+  Startpoint: u_encoder/packet_reg_reg[21]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_encoder/packet_reg_reg[21]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_encoder/packet_reg_reg[21]/CP (FD2)                   0.00 #     0.00 r
+  u_encoder/packet_reg_reg[21]/QN (FD2)                   1.62       1.62 r
+  u_encoder/U58/Z (AO4)                                   0.45       2.07 f
+  u_encoder/packet_reg_reg[21]/D (FD2)                    0.00       2.07 f
+  data arrival time                                                  2.07
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_encoder/packet_reg_reg[21]/CP (FD2)                   0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.47
+
+
+  Startpoint: u_encoder/packet_reg_reg[11]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_encoder/data_out_reg[3]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_encoder/packet_reg_reg[11]/CP (FD2)                   0.00 #     0.00 r
+  u_encoder/packet_reg_reg[11]/QN (FD2)                   1.62       1.62 r
+  u_encoder/U80/Z (AO4)                                   0.45       2.07 f
+  u_encoder/data_out_reg[3]/D (FD2)                       0.00       2.07 f
+  data arrival time                                                  2.07
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_encoder/data_out_reg[3]/CP (FD2)                      0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.47
+
+
+  Startpoint: u_encoder/packet_reg_reg[10]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_encoder/data_out_reg[2]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_encoder/packet_reg_reg[10]/CP (FD2)                   0.00 #     0.00 r
+  u_encoder/packet_reg_reg[10]/QN (FD2)                   1.62       1.62 r
+  u_encoder/U81/Z (AO4)                                   0.45       2.07 f
+  u_encoder/data_out_reg[2]/D (FD2)                       0.00       2.07 f
+  data arrival time                                                  2.07
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_encoder/data_out_reg[2]/CP (FD2)                      0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.07
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.47
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[1]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[1]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[1]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[1]/Q (FD1)                  1.24       1.24 r
+  u_core/U1360/Z (ND2)                                    0.22       1.45 f
+  u_core/U1362/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[1]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[1]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[2]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[2]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[2]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[2]/Q (FD1)                  1.24       1.24 r
+  u_core/U1227/Z (ND2)                                    0.22       1.45 f
+  u_core/U1229/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[2]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[2]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[3]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[3]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[3]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[3]/Q (FD1)                  1.24       1.24 r
+  u_core/U1224/Z (ND2)                                    0.22       1.45 f
+  u_core/U1226/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[3]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[3]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[4]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[4]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[4]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[4]/Q (FD1)                  1.24       1.24 r
+  u_core/U1113/Z (ND2)                                    0.22       1.45 f
+  u_core/U1115/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[4]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[4]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[5]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[5]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[5]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[5]/Q (FD1)                  1.24       1.24 r
+  u_core/U1121/Z (ND2)                                    0.22       1.45 f
+  u_core/U1123/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[5]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[5]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[6]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[6]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[6]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[6]/Q (FD1)                  1.24       1.24 r
+  u_core/U1309/Z (ND2)                                    0.22       1.45 f
+  u_core/U1311/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[6]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[6]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[7]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[7]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[7]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[7]/Q (FD1)                  1.24       1.24 r
+  u_core/U1133/Z (ND2)                                    0.22       1.45 f
+  u_core/U1135/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[7]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[7]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[8]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[8]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[8]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[8]/Q (FD1)                  1.24       1.24 r
+  u_core/U1124/Z (ND2)                                    0.22       1.45 f
+  u_core/U1126/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[8]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[8]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[9]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[9]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[9]/CP (FD1)                 0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[9]/Q (FD1)                  1.24       1.24 r
+  u_core/U1221/Z (ND2)                                    0.22       1.45 f
+  u_core/U1223/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[9]/D (FD1)                  0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[9]/CP (FD1)                 0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[11]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[11]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[11]/CP (FD1)                0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[11]/Q (FD1)                 1.24       1.24 r
+  u_core/U1130/Z (ND2)                                    0.22       1.45 f
+  u_core/U1132/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[11]/D (FD1)                 0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[11]/CP (FD1)                0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+  Startpoint: u_core/bot_mid_weight_q_reg[10]
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: u_core/bot_mid_weight_q_reg[10]
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_core/bot_mid_weight_q_reg[10]/CP (FD1)                0.00 #     0.00 r
+  u_core/bot_mid_weight_q_reg[10]/Q (FD1)                 1.24       1.24 r
+  u_core/U1136/Z (ND2)                                    0.22       1.45 f
+  u_core/U1138/Z (ND2)                                    0.64       2.09 r
+  u_core/bot_mid_weight_q_reg[10]/D (FD1)                 0.00       2.09 r
+  data arrival time                                                  2.09
+
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.20       0.20
+  u_core/bot_mid_weight_q_reg[10]/CP (FD1)                0.00       0.20 r
+  library hold time                                       0.40       0.60
+  data required time                                                 0.60
+  --------------------------------------------------------------------------
+  data required time                                                 0.60
+  data arrival time                                                 -2.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.49
+
+
+1
