@@ -284,6 +284,10 @@ if {$SYNTH_WITH_PADS} {
 set_operating_conditions -max_library slow -max slow
 set_max_area 0
 
+# Bound high-fanout functional controls before APR. In particular,
+# pixel_step_q otherwise drives all 3,536 fixed-delay load-enable pins.
+set_max_fanout 32 [current_design]
+
 # Mark the two reset synchronizer flops and prevent retiming without blocking
 # technology mapping. Applying set_dont_touch here would preserve the
 # pre-compile generic SEQGEN cells in the emitted gate netlist.
@@ -310,7 +314,21 @@ set PROTECTED_SEQ_CELLS [remove_from_collection \
 set POOL_PIPELINE_REGS [get_cells -hierarchical -quiet -filter \
 	{is_sequential == true && \
 	 (full_name =~ *u_core/pool_pair* || \
-	  full_name =~ *u_core/pool_vertical*)}]
+	  full_name =~ *u_core/pool_vertical* || \
+	  full_name =~ *u_core/pool_max*)}]
+set LINE_DELAY_REGS [get_cells -hierarchical -quiet -filter \
+	{is_sequential == true && full_name =~ *u_core/line_delay*}]
+set INPUT_PIPELINE_REGS [get_cells -hierarchical -quiet -filter \
+	{is_sequential == true && \
+	 (full_name =~ *u_core/pixel_step* || \
+	  full_name =~ *u_core/pixel_data*)}]
+set CONV_PIPELINE_REGS [get_cells -hierarchical -quiet -filter \
+	{is_sequential == true && \
+	 (full_name =~ *u_core/partial* || \
+	  full_name =~ *u_core/conv_sum* || \
+	  full_name =~ *u_core/negative_sum_q* || \
+	  full_name =~ *u_core/positive_center_qq* || \
+	  full_name =~ *u_core/relu*)}]
 
 if {$ENABLE_RETIMING} {
 	if {[sizeof_collection $CORE_DESIGNS] == 0} {
@@ -322,11 +340,27 @@ if {$ENABLE_RETIMING} {
 	if {[sizeof_collection $POOL_PIPELINE_REGS] == 0} {
 		error "Retiming requested, but pooling pipeline boundary registers were not found."
 	}
+	if {[sizeof_collection $LINE_DELAY_REGS] == 0} {
+		error "Retiming requested, but fixed line-delay registers were not found."
+	}
+	if {[sizeof_collection $INPUT_PIPELINE_REGS] == 0} {
+		error "Retiming requested, but pixel input pipeline registers were not found."
+	}
+	if {[sizeof_collection $CONV_PIPELINE_REGS] == 0} {
+		error "Retiming requested, but convolution pipeline registers were not found."
+	}
 
 	set_dont_retime $PROTECTED_SEQ_CELLS true
 	# Keep the two explicit pooling pipeline boundaries intact.  Moving these
 	# registers can recreate the pool-row mux-to-output path they were added to cut.
 	set_dont_retime $POOL_PIPELINE_REGS true
+	# Preserve the exact 136/272 accepted-pixel tap distances and the local
+	# FF-to-FF shift topology prepared for APR placement.
+	set_dont_retime $LINE_DELAY_REGS true
+	# Keep the decoder/state cone terminated before the line-delay enables.
+	set_dont_retime $INPUT_PIPELINE_REGS true
+	# Preserve the adder-tree / sum / subtract-ReLU pipeline cuts.
+	set_dont_retime $CONV_PIPELINE_REGS true
 
 	# Minimum-period-only avoids the later register-count reduction phase.
 	# Multiclass preserves identifiable synchronous reset/enable behavior.
@@ -344,6 +378,9 @@ if {$ENABLE_RETIMING} {
 	echo "INFO: retiming candidate registers = [sizeof_collection $CORE_SEQ_CELLS]"
 	echo "INFO: retiming protected registers = [sizeof_collection $PROTECTED_SEQ_CELLS]"
 	echo "INFO: protected pool pipeline regs = [sizeof_collection $POOL_PIPELINE_REGS]"
+	echo "INFO: protected line-delay regs = [sizeof_collection $LINE_DELAY_REGS]"
+	echo "INFO: protected input pipeline regs = [sizeof_collection $INPUT_PIPELINE_REGS]"
+	echo "INFO: protected convolution pipeline regs = [sizeof_collection $CONV_PIPELINE_REGS]"
 	echo "INFO: retiming delay threshold     = $CLK_PERIOD ns"
 } else {
 	echo "INFO: retiming disabled for baseline A/B run."
@@ -355,6 +392,9 @@ redirect -tee [file join $REPORT_DIR "00_retiming_setup.rpt"] {
 	echo "CORE_SEQ_CELLS=[sizeof_collection $CORE_SEQ_CELLS]"
 	echo "PROTECTED_SEQ_CELLS=[sizeof_collection $PROTECTED_SEQ_CELLS]"
 	echo "POOL_PIPELINE_REGS=[sizeof_collection $POOL_PIPELINE_REGS]"
+	echo "LINE_DELAY_REGS=[sizeof_collection $LINE_DELAY_REGS]"
+	echo "INPUT_PIPELINE_REGS=[sizeof_collection $INPUT_PIPELINE_REGS]"
+	echo "CONV_PIPELINE_REGS=[sizeof_collection $CONV_PIPELINE_REGS]"
 	if {$ENABLE_RETIMING} {
 		echo "RETIME_MODE=optimize_registers_minimum_period_only"
 		echo "RETIME_DELAY_THRESHOLD_NS=$CLK_PERIOD"

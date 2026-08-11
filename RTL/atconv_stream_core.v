@@ -35,12 +35,20 @@ reg [1:0] state;
 reg [6:0] proc_row;
 reg [6:0] proc_col;
 
+// One local input stage terminates decoder/state control before it reaches
+// the high-fanout line-delay clock-enable muxes. The decoder can supply at
+// most one accepted pixel per cycle, so this stage preserves throughput.
+reg        pixel_step_q;
+reg [12:0] pixel_data_q;
+
 // The external tester supplies a complete 68x68 replicate-padded frame.
-// Four previous 68-pixel rows provide the y-4 and y-2 dilated kernel taps.
-reg [12:0] line1 [0:67];
-reg [12:0] line2 [0:67];
-reg [12:0] line3 [0:67];
-reg [12:0] line4 [0:67];
+// A fixed 272-pixel delay line provides the two required vertical taps:
+// 136 accepted pixels is y-2 and 272 accepted pixels is y-4. Unlike an
+// addressed row array, these taps do not pass through proc_col-dependent
+// 68-entry read muxes. Every delay register captures only its immediate
+// predecessor, so the physical data path remains one FF-to-FF hop.
+reg [12:0] line_delay [0:271];
+integer line_delay_index;
 
 // Horizontal delays for padded columns c-1 through c-4.
 reg signed [12:0] top_d1, top_d2, top_d3, top_d4;
@@ -73,7 +81,16 @@ reg signed [19:0] negative_group_b_q;
 reg signed [19:0] bot_mid_weight_q;
 reg signed [19:0] positive_center_q;
 
-// Pipeline stage 3: registered ReLU result and matching output coordinate.
+// Pipeline stage 3: register the completed negative sum and carry the positive
+// center across the same boundary. This prevents one path from crossing the
+// partial-sum adders, final subtract, sign test, and ReLU mux in one cycle.
+reg               conv_sum_valid_q;
+reg [5:0]         conv_sum_x_q;
+reg [5:0]         conv_sum_y_q;
+reg signed [19:0] negative_sum_q;
+reg signed [19:0] positive_center_qq;
+
+// Pipeline stage 4: registered ReLU result and matching output coordinate.
 reg               relu_valid_q;
 reg [5:0]         relu_x_q;
 reg [5:0]         relu_y_q;
@@ -83,7 +100,7 @@ reg [12:0]        relu_data_q;
 reg [12:0] pair_first;
 reg [12:0] pool_row [0:31];
 
-// Pipeline stage 4: register each horizontal 2-pixel maximum before the
+// Pipeline stage 5: register each horizontal 2-pixel maximum before the
 // vertical compare and ceiling operation. This prevents the path to out_data
 // from crossing two cascaded 13-bit compare/mux trees in one clock cycle.
 reg        pool_pair_valid_q;
@@ -92,7 +109,7 @@ reg [4:0]  pool_pair_x_q;
 reg [4:0]  pool_pair_y_q;
 reg [12:0] pool_pair_data_q;
 
-// Pipeline stage 5: register both operands of the vertical maximum. In
+// Pipeline stage 6: register both operands of the vertical maximum. In
 // particular, pool_vertical_top_q terminates the 32-entry pool_row address
 // mux before the vertical compare and Q9.4 ceiling logic.
 reg        pool_vertical_valid_q;
@@ -101,14 +118,20 @@ reg [4:0]  pool_vertical_y_q;
 reg [12:0] pool_vertical_top_q;
 reg [12:0] pool_vertical_bottom_q;
 
+// Pipeline stage 7: register the vertical maximum before the Q9.4 ceiling
+// increment. This separates the 13-bit compare/mux from the rounding adder.
+reg        pool_max_valid_q;
+reg [4:0]  pool_max_x_q;
+reg [4:0]  pool_max_y_q;
+reg [12:0] pool_max_data_q;
+
 wire can_advance;
+wire input_accept;
 wire stream_step;
 wire window_capture;
 
 wire signed [12:0] current_pixel;
-wire signed [12:0] row_d1;
 wire signed [12:0] row_d2;
-wire signed [12:0] row_d3;
 wire signed [12:0] row_d4;
 
 // Explicit 20-bit versions of the signed 13-bit window samples.
@@ -142,15 +165,16 @@ wire [12:0] rounded_value_q;
 
 assign can_advance = ~out_valid | out_ready;
 assign in_ready = (state == ST_STREAM) && can_advance;
-assign stream_step = (state == ST_STREAM) && in_valid && can_advance;
+assign input_accept = in_valid && in_ready;
+assign stream_step = pixel_step_q;
 assign window_capture = stream_step &&
 	                   (proc_row >= 7'd4) && (proc_col >= 7'd4);
 
-assign current_pixel = $signed(in_data);
-assign row_d1 = $signed(line1[proc_col]);
-assign row_d2 = $signed(line2[proc_col]);
-assign row_d3 = $signed(line3[proc_col]);
-assign row_d4 = $signed(line4[proc_col]);
+assign current_pixel = $signed(pixel_data_q);
+// Before an accepted pixel shifts the line, element 135 is exactly 136
+// accepted pixels old and element 271 is exactly 272 accepted pixels old.
+assign row_d2 = $signed(line_delay[135]);
+assign row_d4 = $signed(line_delay[271]);
 
 assign window_tl_20bit = window_tl;
 assign window_tm_20bit = window_tm;
@@ -176,10 +200,11 @@ assign negative_group_a = top_edge_sum + top_mid_weight;
 assign negative_group_b = mid_edge_sum + bot_edge_sum;
 assign positive_center = window_mc_20bit <<< 4;
 
-// The final convolution arithmetic uses only registered stage-2 values.
+// Stage 3 finishes the negative accumulation from registered stage-2 values.
 assign negative_sum = (negative_group_a_q + negative_group_b_q) +
 	                  (bot_mid_weight_q + 20'sd192);
-assign conv_value = positive_center_q - negative_sum;
+// Stage 4 uses only registered stage-3 operands.
+assign conv_value = positive_center_qq - negative_sum_q;
 assign relu_value = (conv_value > 20'sd0) ? conv_value[16:4] : 13'd0;
 
 assign relu_pool_x = relu_x_q[5:1];
@@ -187,8 +212,22 @@ assign horizontal_max = (pair_first > relu_data_q) ? pair_first : relu_data_q;
 assign vertical_max_q = (pool_vertical_top_q > pool_vertical_bottom_q) ?
 	                    pool_vertical_top_q : pool_vertical_bottom_q;
 assign rounded_value_q = {
-	(vertical_max_q[12:4] + {8'd0, |vertical_max_q[3:0]}), 4'b0000
+	(pool_max_data_q[12:4] + {8'd0, |pool_max_data_q[3:0]}), 4'b0000
 };
+
+// The bulk line-delay storage intentionally has no reset or frame-start mux.
+// Four complete padded rows overwrite every element before the first valid
+// window, so old contents are unobservable. Keeping this in its own block
+// prevents frame_start/reset from becoming a 3,536-FF high-fanout D control.
+always @(posedge clk) begin
+	if (pixel_step_q) begin
+		for (line_delay_index = 271; line_delay_index > 0;
+		     line_delay_index = line_delay_index - 1)
+			line_delay[line_delay_index] <=
+				line_delay[line_delay_index - 1];
+		line_delay[0] <= current_pixel;
+	end
+end
 
 // Every functional register uses this one posedge clock. reset_n is already
 // synchronously released by serial_atconv_top; there is no data CDC.
@@ -197,6 +236,8 @@ always @(posedge clk) begin
 		state        <= ST_IDLE;
 		proc_row     <= 7'd0;
 		proc_col     <= 7'd0;
+		pixel_step_q <= 1'b0;
+		pixel_data_q <= 13'd0;
 		busy         <= 1'b0;
 		done         <= 1'b0;
 		out_valid    <= 1'b0;
@@ -224,6 +265,11 @@ always @(posedge clk) begin
 		negative_group_b_q  <= 20'sd0;
 		bot_mid_weight_q    <= 20'sd0;
 		positive_center_q   <= 20'sd0;
+		conv_sum_valid_q <= 1'b0;
+		conv_sum_x_q     <= 6'd0;
+		conv_sum_y_q     <= 6'd0;
+		negative_sum_q   <= 20'sd0;
+		positive_center_qq <= 20'sd0;
 		relu_valid_q <= 1'b0;
 		relu_x_q     <= 6'd0;
 		relu_y_q     <= 6'd0;
@@ -251,6 +297,10 @@ always @(posedge clk) begin
 		pool_vertical_y_q      <= 5'd0;
 		pool_vertical_top_q    <= 13'd0;
 		pool_vertical_bottom_q <= 13'd0;
+		pool_max_valid_q <= 1'b0;
+		pool_max_x_q     <= 5'd0;
+		pool_max_y_q     <= 5'd0;
+		pool_max_data_q  <= 13'd0;
 	end
 	else begin
 		done     <= 1'b0;
@@ -263,21 +313,39 @@ always @(posedge clk) begin
 			state        <= ST_STREAM;
 			proc_row     <= 7'd0;
 			proc_col     <= 7'd0;
+			pixel_step_q <= 1'b0;
 			busy         <= 1'b1;
 			out_valid    <= 1'b0;
 			window_valid <= 1'b0;
 			partial_valid_q <= 1'b0;
+			conv_sum_valid_q <= 1'b0;
 			relu_valid_q <= 1'b0;
 			pair_first   <= 13'd0;
 			pool_pair_valid_q <= 1'b0;
 			pool_vertical_valid_q <= 1'b0;
+			pool_max_valid_q <= 1'b0;
 		end
 		else if (can_advance) begin
-			// Pipeline stage 6: vertical compare, ceiling, and output register.
-			if (pool_vertical_valid_q) begin
+			// Capture the next accepted input while the previous registered
+			// pixel advances through the fixed delay and convolution pipeline.
+			pixel_step_q <= input_accept;
+			if (input_accept)
+				pixel_data_q <= in_data;
+
+			// Pipeline stage 8: Q9.4 ceiling and output register.
+			if (pool_max_valid_q) begin
 				out_valid <= 1'b1;
-				out_addr  <= {pool_vertical_y_q, pool_vertical_x_q};
+				out_addr  <= {pool_max_y_q, pool_max_x_q};
 				out_data  <= rounded_value_q;
+			end
+			pool_max_valid_q <= 1'b0;
+
+			// Pipeline stage 7: vertical compare/mux result register.
+			if (pool_vertical_valid_q) begin
+				pool_max_valid_q <= 1'b1;
+				pool_max_x_q     <= pool_vertical_x_q;
+				pool_max_y_q     <= pool_vertical_y_q;
+				pool_max_data_q  <= vertical_max_q;
 			end
 			pool_vertical_valid_q <= 1'b0;
 
@@ -297,7 +365,7 @@ always @(posedge clk) begin
 			end
 			pool_pair_valid_q <= 1'b0;
 
-			// Pipeline stage 4: observe Layer 0 and register each horizontal
+			// Pipeline stage 5: observe Layer 0 and register each horizontal
 			// pair maximum. Odd x completes one 2-pixel pair.
 			if (relu_valid_q) begin
 				l0_valid <= 1'b1;
@@ -315,12 +383,21 @@ always @(posedge clk) begin
 				end
 			end
 
-			// Pipeline stage 3: final sum, bias, ReLU, and coordinate alignment.
-			relu_valid_q <= partial_valid_q;
-			if (partial_valid_q) begin
-				relu_x_q    <= partial_x_q;
-				relu_y_q    <= partial_y_q;
+			// Pipeline stage 4: final subtract, sign test, and ReLU.
+			relu_valid_q <= conv_sum_valid_q;
+			if (conv_sum_valid_q) begin
+				relu_x_q    <= conv_sum_x_q;
+				relu_y_q    <= conv_sum_y_q;
 				relu_data_q <= relu_value;
+			end
+
+			// Pipeline stage 3: finish and register the negative sum.
+			conv_sum_valid_q <= partial_valid_q;
+			if (partial_valid_q) begin
+				conv_sum_x_q       <= partial_x_q;
+				conv_sum_y_q       <= partial_y_q;
+				negative_sum_q     <= negative_sum;
+				positive_center_qq <= positive_center_q;
 			end
 
 			// Pipeline stage 2: register the balanced-tree partial sums.
@@ -352,12 +429,6 @@ always @(posedge clk) begin
 			end
 
 			if (stream_step) begin
-				// One accepted padded pixel advances all four row delays.
-				line4[proc_col] <= row_d3;
-				line3[proc_col] <= row_d2;
-				line2[proc_col] <= row_d1;
-				line1[proc_col] <= current_pixel;
-
 				// Start each padded row with a replicated horizontal history.
 				// By column 4, d4/d2/current are exactly columns c-4/c-2/c.
 				if (proc_col == 7'd0) begin
@@ -391,6 +462,7 @@ always @(posedge clk) begin
 
 				if (proc_col == LAST_PADDED) begin
 					proc_col <= 7'd0;
+
 					if (proc_row == LAST_PADDED) begin
 						state <= ST_FINISH;
 					end
@@ -404,8 +476,9 @@ always @(posedge clk) begin
 			// Wait until all explicit pipeline stages and any held output have
 			// drained before reporting frame completion.
 			if ((state == ST_FINISH) && !window_valid &&
-			    !partial_valid_q && !relu_valid_q && !pool_pair_valid_q &&
-			    !pool_vertical_valid_q &&
+			    !partial_valid_q && !conv_sum_valid_q && !relu_valid_q &&
+			    !pool_pair_valid_q &&
+			    !pool_vertical_valid_q && !pool_max_valid_q &&
 			    (!out_valid || out_ready)) begin
 				state <= ST_IDLE;
 				busy  <= 1'b0;

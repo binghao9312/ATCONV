@@ -3,7 +3,10 @@
 // Small single-clock first-word-fall-through FIFO.
 module sync_serial_fifo #(
 	parameter DATA_WIDTH = 16,
-	parameter ADDR_WIDTH = 4
+	parameter ADDR_WIDTH = 4,
+	// Set to zero only when the surrounding fixed-rate protocol proves that
+	// full is unreachable. The default keeps the general-purpose protection.
+	parameter GUARD_FULL = 1
 ) (
 	input                       clk,
 	input                       reset_n,
@@ -39,8 +42,10 @@ assign full = address_equal &&
 assign rd_data = mem[rd_ptr[ADDR_WIDTH-1:0]];
 
 assign read_do = rd_en && !empty;
-// A simultaneous read frees one slot, so a full FIFO may still accept a write.
-assign write_do = wr_en && (!full || read_do);
+// A simultaneous read frees one slot, so a guarded full FIFO may still accept
+// a write. The fixed-rate TX instance disables this guard after PRESIM proves
+// full unreachable, removing rd_ptr/full comparison from its write-data path.
+assign write_do = wr_en && (!GUARD_FULL || !full || read_do);
 
 // Use reset_n as the flip-flop clear pin so gate-level reset cannot be hidden
 // behind X-pessimistic D-input logic. In serial_atconv_top this is the external

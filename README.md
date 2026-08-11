@@ -1,18 +1,21 @@
-# ATCONV 4ROW RTL
+# ATCONV V24 fixed-delay RTL
 
-This repository contains the original four-row line-buffer implementation of
-the byte-wide, single-clock ATCONV design used as the baseline in the 2026-08-10
-line-buffer comparison.
+This branch contains the V24 APR timing redesign of the byte-wide,
+single-clock ATCONV design. The original four-row baseline remains on `main`.
 
-The exported `RTL/atconv_stream_core.v` has SHA-256:
+The workstation-tested V24 source hashes are:
 
 ```text
-AA66D2A9D52D670BA8513CFB2EB5F90630AF05406E4464419D51B0B88611DA74
+RTL/atconv_stream_core.v  206A068897AC8DB2E0079D361B30D13AD592F2EAD266CEAE2A1AC85FCEF257D7
+RTL/serial_atconv_top.v   E014DAB640A9BAB799D0A11EF5523B6B53F03554CFEBA614345B1CD200335A1B
+RTL/sync_serial_fifo.v    FB6C3B3BE341063E514B97FCCB6B97DB85FF182E26C0A08CE7F562582B14ACC6
 ```
 
-Its vertical storage is four 68 x 13-bit register rows (`line1` through
-`line4`). It is the tested 4ROW baseline, not the six-bank pointer experiment
-and not the later fixed-delay redesign.
+V24 replaces column-addressed row storage with a 272-pixel fixed delay. Taps
+135 and 271 provide y-2 and y-4 without a 68-entry column mux. Local input,
+convolution-sum, and pool-max pipeline boundaries cut the APR timing cones.
+The fixed-rate TX path is always ready after PRESIM proved zero FIFO-full and
+zero core-stall cycles.
 
 ## Contents
 
@@ -24,14 +27,20 @@ and not the later fixed-delay redesign.
 
 ## Verification baseline
 
-The isolated workstation regression for this snapshot passed:
+The isolated workstation regression for this exact RTL passed:
 
 ```text
 Layer 0 count=4096 errors=0
 Layer 1 count=1024 errors=0 bytes=4096
 Decoder pixels=4624 protocol_error=0
-Drain cycles=12 irq=1
+Drain cycles=15 irq=1
 ```
+
+Ten mapped functional runs with different randomized legal 0/1 power-up
+states also passed 1,024 Layer-1 results with zero errors. With the generic
+comparison library and the same 15 ns target, synthesis reported +0.1269 ns
+setup slack, +0.8358 ns hold slack, 52,347 area units, and zero violating
+paths. These are controlled comparison numbers, not process signoff.
 
 Run the RTL regression from the repository root in an environment with VCS:
 
